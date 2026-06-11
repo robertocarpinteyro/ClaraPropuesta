@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Estrategia de Contenido Audiovisual · La Ciudad que Cuida</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter','system-ui','sans-serif'], serif: ['"Instrument Serif"','Georgia','serif'] },
+        colors: {
+          brand: '#5E132C',
+          brand2:'#A02250',
+          ink:   '#0b0f1a',
+          tray:  '#f5f2ee',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:#ededed;color:#0b0f1a}
+  .serif-it{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+  /* gauge ticks helpers (none needed; inline svg) */
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .no-scrollbar{scrollbar-width:none}
+</style>
+</head>
+<body class="min-h-screen w-full bg-[#ededed] p-3 sm:p-4">
+
+<!-- ============================================================
+     HERO container (clips video + nav + content + dashboard)
+     ============================================================ -->
+<section class="relative w-full min-h-[calc(100vh-24px)] sm:min-h-[calc(100vh-32px)] overflow-hidden bg-[#d9d9d9] rounded-2xl sm:rounded-3xl">
+  <video
+    class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+    autoplay loop muted playsinline preload="auto" disableRemotePlayback
+    webkit-playsinline="true" x5-playsinline="true"
+    poster="https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?w=1600&q=60">
+    <source src="https://cdn.coverr.co/videos/coverr-aerial-view-of-mexico-city-2020/1080p.mp4" type="video/mp4" />
+  </video>
+  <div class="absolute inset-0 bg-black/25"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#5E132C]/40"></div>
+
+  <div class="relative z-10">
+
+    <!-- Navbar pill -->
+    <div class="flex justify-center pt-4 sm:pt-6 px-3 sm:px-4">
+      <div class="bg-white rounded-full shadow-sm border border-neutral-200 pl-2 pr-2 py-2 w-full max-w-[820px] relative">
+        <div class="flex items-center gap-3">
+          <!-- Logo: 8-petal flower in guinda -->
+          <div class="shrink-0 ml-1">
+            <svg viewBox="0 0 32 32" class="w-7 h-7 sm:w-8 sm:h-8" aria-label="La Ciudad que Cuida">
+              <g fill="#5E132C">
+                <circle cx="16" cy="6"  r="3.5"/>
+                <circle cx="23.07" cy="8.93" r="3.5"/>
+                <circle cx="26"   cy="16" r="3.5"/>
+                <circle cx="23.07" cy="23.07" r="3.5"/>
+                <circle cx="16"   cy="26" r="3.5"/>
+                <circle cx="8.93" cy="23.07" r="3.5"/>
+                <circle cx="6"    cy="16" r="3.5"/>
+                <circle cx="8.93" cy="8.93" r="3.5"/>
+                <circle cx="16"   cy="16" r="3.5"/>
+              </g>
+            </svg>
+          </div>
+          <!-- Desktop links -->
+          <nav class="hidden md:flex items-center gap-6 text-[14px] text-neutral-800">
+            <a href="#" class="inline-flex items-center gap-2"><span class="inline-block w-[6px] h-[6px] rounded-full bg-black"></span>Inicio</a>
+            <a href="#formatos" class="hover:text-brand">Formatos</a>
+            <a href="#tecnicas" class="hover:text-brand">Cómo se ve</a>
+            <a href="#calendario" class="hover:text-brand">Calendario</a>
+            <a href="#pasos" class="inline-flex items-center gap-1 text-brand2">Propuesta
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+          </nav>
+          <!-- Right -->
+          <div class="ml-auto flex items-center gap-2">
+            <button class="hidden md:inline-flex w-9 h-9 rounded-full items-center justify-center text-neutral-700 hover:bg-neutral-100" aria-label="Buscar">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </button>
+            <a href="#pasos" class="inline-flex items-center gap-2 bg-brand text-white rounded-full pl-4 pr-1 py-1 text-[13px] sm:text-[14px] font-medium">
+              <span class="hidden sm:inline">Agendar reunión</span>
+              <span class="sm:hidden">Agendar</span>
+              <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </span>
+            </a>
+            <button id="menu-btn" class="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-neutral-700 hover:bg-neutral-100" aria-label="Menú">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+            </button>
+          </div>
+        </div>
+        <div id="menu-panel" class="hidden md:hidden absolute top-full left-2 right-2 mt-2 bg-white rounded-2xl shadow-lg border border-neutral-200 p-3 z-20">
+          <a href="#formatos" class="block px-3 py-2 rounded-lg hover:bg-neutral-50">Formatos</a>
+          <a href="#tecnicas" class="block px-3 py-2 rounded-lg hover:bg-neutral-50">Cómo se ve</a>
+          <a href="#calendario" class="block px-3 py-2 rounded-lg hover:bg-neutral-50">Calendario</a>
+          <a href="#pasos" class="block px-3 py-2 rounded-lg hover:bg-neutral-50 text-brand2">Propuesta</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero content -->
+    <div class="flex flex-col items-center px-4 pt-10 sm:pt-16 pb-8 sm:pb-12 text-center text-white">
+      <div class="inline-flex items-center gap-2 bg-white rounded-full px-4 py-1.5 shadow-sm text-[13px] text-neutral-800">
+        <span class="inline-block w-2 h-2 rounded-full bg-brand"></span>
+        Propuesta · Jefatura de Gobierno CDMX
+      </div>
+      <h1 class="mt-5 sm:mt-6 max-w-4xl" style="font-size:clamp(36px,8vw,72px);line-height:1.05;font-weight:500;letter-spacing:-0.02em">
+        Contando la <span class="serif-it">Ciudad</span><br/>que <span class="serif-it">cuida</span>
+      </h1>
+      <p class="mt-4 sm:mt-6 text-white/85 px-2 max-w-2xl" style="font-size:clamp(13px,3.5vw,16px)">
+        Estrategia de contenido audiovisual nativo de redes: cercano, real y humano. Que la gente lo vea completo y lo comparta.
+      </p>
+      <div class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="#formatos" class="inline-flex items-center gap-3 bg-[#0b0f1a] text-white rounded-full pl-6 sm:pl-7 pr-2 py-2 sm:py-2.5 text-[14px]">
+          Ver los formatos
+          <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/15 flex items-center justify-center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
+        </a>
+        <a href="#pasos" class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/30 text-white rounded-full px-5 py-2 sm:py-2.5 text-[14px]">Próximos pasos</a>
+      </div>
+    </div>
+
+    <!-- Dashboard preview: 3 KPI cards -->
+    <div class="px-3 sm:px-4 pb-6 sm:pb-8">
+      <div class="bg-[#f5f2ee] rounded-3xl p-4 sm:p-6 w-full max-w-[960px] mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+
+          <!-- Card 1: Vistas -->
+          <div class="bg-white rounded-2xl p-5">
+            <div class="flex items-center justify-between text-[13px]">
+              <span class="text-brand2 font-semibold">Vistas</span>
+              <span class="text-neutral-500">Este mes</span>
+            </div>
+            <div class="mt-3 flex items-center gap-2">
+              <div class="text-[28px] font-semibold leading-none">2.4M</div>
+              <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-600 rounded-full px-2 py-0.5 text-[11px]">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                +38%
+              </span>
+            </div>
+            <div class="mt-1 text-[12px] text-neutral-500">vs. campaña tradicional</div>
+            <div class="mt-4 text-center text-[12px] text-neutral-700">Meta de alcance mensual</div>
+            <div data-gauge="92" data-color="#5E132C" data-min="389K" data-max="425K"></div>
+            <div class="mt-4 bg-neutral-100 rounded-full p-1 flex text-[12px]">
+              <span class="flex-1 text-center bg-white rounded-full py-1.5 shadow-sm font-medium">Reels</span>
+              <span class="flex-1 text-center py-1.5 text-neutral-500">Shorts</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Formato form -->
+          <div class="bg-white rounded-2xl p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <div class="text-[13px] font-semibold text-brand2">Configurar piloto</div>
+              <button class="text-neutral-400 hover:text-neutral-700" aria-label="Cerrar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <div>
+              <div class="text-[12px] text-neutral-700 mb-1">Formato base</div>
+              <button class="w-full flex items-center justify-between border border-neutral-200 rounded-lg px-3 py-2 text-[13px]">
+                Cine Minuto
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+            <div>
+              <div class="text-[12px] text-neutral-700 mb-1">Frecuencia</div>
+              <button class="w-full flex items-center justify-between border border-neutral-200 rounded-lg px-3 py-2 text-[13px]">
+                1 por semana
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+            <div>
+              <div class="text-[12px] text-neutral-700 mb-1">Piezas derivadas / grabación</div>
+              <div class="flex items-center border border-neutral-200 rounded-lg px-3 py-2 text-[13px]">
+                <span class="text-neutral-400 mr-1">#</span><span>6</span>
+              </div>
+            </div>
+            <div class="flex items-center mt-1">
+              <button class="bg-brand text-white rounded-lg px-5 py-2 text-[13px] font-medium">Guardar</button>
+              <a href="#" class="ml-3 text-[13px] underline text-neutral-700">Cancelar</a>
+            </div>
+          </div>
+
+          <!-- Card 3: Tasa de finalización -->
+          <div class="bg-white rounded-2xl p-5">
+            <div class="flex items-center justify-between text-[13px]">
+              <span class="text-brand2 font-semibold">Tasa de finalización</span>
+              <span class="text-neutral-500">hoy</span>
+            </div>
+            <div class="mt-3 flex items-center gap-2">
+              <div class="text-[28px] font-semibold leading-none">68%</div>
+              <span class="inline-flex items-center gap-1 bg-neutral-100 text-neutral-600 rounded-full px-2 py-0.5 text-[11px]">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                +0
+              </span>
+            </div>
+            <div class="mt-1 text-[12px] text-neutral-500">comparado con ayer</div>
+            <div data-gauge="68" data-color="#9ca3af"></div>
+            <div class="mt-4 bg-neutral-100 rounded-full p-1 flex text-[12px]">
+              <span class="flex-1 text-center bg-white rounded-full py-1.5 shadow-sm font-medium">Video iniciado</span>
+              <span class="flex-1 text-center py-1.5 text-neutral-500">Video completo</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     LA IDEA / COMPARATIVA
+     ============================================================ -->
+<section class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-20 sm:pt-28 reveal">
+  <div class="text-[12px] uppercase tracking-[.18em] text-brand2 font-semibold">La idea en una frase</div>
+  <h2 class="mt-3 max-w-3xl" style="font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:500;letter-spacing:-0.01em">
+    Dejar atrás el <span class="serif-it">comercial tradicional</span>
+  </h2>
+  <p class="mt-4 text-neutral-600 max-w-2xl text-[16px]">Videos que se sientan parte de las redes: cercanos, reales y que la gente quiera ver y compartir — no que se salten.</p>
+
+  <div class="grid md:grid-cols-2 gap-4 mt-10">
+    <div class="bg-white rounded-2xl border border-neutral-200 p-6 sm:p-7">
+      <div class="text-[12px] uppercase tracking-[.14em] font-semibold text-brand2 mb-4">Lo que evitamos</div>
+      <ul class="divide-y divide-neutral-100">
+        <li class="py-3 flex gap-3"><span class="mt-0.5 w-5 h-5 rounded-full bg-brand2 text-white text-[12px] flex items-center justify-center">✕</span><div><b class="font-semibold">Se ve como un anuncio de gobierno</b><div class="text-neutral-500 text-[14px]">Guion rígido y formal.</div></div></li>
+        <li class="py-3 flex gap-3"><span class="mt-0.5 w-5 h-5 rounded-full bg-brand2 text-white text-[12px] flex items-center justify-center">✕</span><div><b class="font-semibold">Locutor leyendo un texto</b><div class="text-neutral-500 text-[14px]">Tono acartonado y distante.</div></div></li>
+        <li class="py-3 flex gap-3"><span class="mt-0.5 w-5 h-5 rounded-full bg-brand2 text-white text-[12px] flex items-center justify-center">✕</span><div><b class="font-semibold">Mismo video para todas las redes</b><div class="text-neutral-500 text-[14px]">No aprovecha cada plataforma.</div></div></li>
+        <li class="py-3 flex gap-3"><span class="mt-0.5 w-5 h-5 rounded-full bg-brand2 text-white text-[12px] flex items-center justify-center">✕</span><div><b class="font-semibold">La gente lo salta en 2 segundos</b><div class="text-neutral-500 text-[14px]">No genera conversación.</div></div></li>
+      </ul>
+    </div>
+    <div class="bg-[#f5f2ee] rounded-2xl border border-neutral-200 p-6 sm:p-7">
+      <div class="text-[12px] uppercase tracking-[.14em] font-semibold text-emerald-700 mb-4">Lo que sí buscamos</div>
+      <ul class="divide-y divide-neutral-200/70">
+        <li class="py-3 flex gap-3"><span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-600 text-white text-[12px] flex items-center justify-center">✓</span><div><b class="font-semibold">Se siente real y cercano</b><div class="text-neutral-600 text-[14px]">Como un video que un amigo te manda.</div></div></li>
+        <li class="py-3 flex gap-3"><span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-600 text-white text-[12px] flex items-center justify-center">✓</span><div><b class="font-semibold">Historias con emoción</b><div class="text-neutral-600 text-[14px]">Personas, obras y resultados que importan.</div></div></li>
+        <li class="py-3 flex gap-3"><span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-600 text-white text-[12px] flex items-center justify-center">✓</span><div><b class="font-semibold">Formato pensado para cada red</b><div class="text-neutral-600 text-[14px]">TikTok, Reels, YouTube, Facebook.</div></div></li>
+        <li class="py-3 flex gap-3"><span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-600 text-white text-[12px] flex items-center justify-center">✓</span><div><b class="font-semibold">La gente lo ve completo y lo comparte</b><div class="text-neutral-600 text-[14px]">Genera confianza y comunidad.</div></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FORMATOS
+     ============================================================ -->
+<section id="formatos" class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-20 sm:pt-28 reveal">
+  <div class="text-[12px] uppercase tracking-[.18em] text-brand2 font-semibold">Cómo se traduce en contenido</div>
+  <h2 class="mt-3 max-w-3xl" style="font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:500;letter-spacing:-0.01em">
+    Los <span class="serif-it">formatos</span>
+  </h2>
+  <p class="mt-4 text-neutral-600 max-w-2xl">Cada uno cumple una función distinta y comparte un mismo lenguaje visual.</p>
+
+  <div class="grid gap-5 mt-10" id="formatos-list"></div>
+
+  <div class="grid sm:grid-cols-3 gap-4 mt-6" id="formatos-extra"></div>
+</section>
+
+<!-- ============================================================
+     TÉCNICAS — IMAGEN
+     ============================================================ -->
+<section id="tecnicas" class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-20 sm:pt-28 reveal">
+  <div class="text-[12px] uppercase tracking-[.18em] text-brand2 font-semibold">Cómo se ve premium</div>
+  <h2 class="mt-3 max-w-3xl" style="font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:500;letter-spacing:-0.01em">
+    La <span class="serif-it">imagen</span>
+  </h2>
+  <p class="mt-4 text-neutral-600 max-w-2xl">Las técnicas que hacen que el contenido luzca de alto nivel, explicadas en simple.</p>
+  <div class="grid sm:grid-cols-3 gap-4 mt-10" id="tech-imagen"></div>
+</section>
+
+<!-- ============================================================
+     TÉCNICAS — EMOCIÓN
+     ============================================================ -->
+<section class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-20 sm:pt-28 reveal">
+  <div class="text-[12px] uppercase tracking-[.18em] text-brand2 font-semibold">Cómo conecta</div>
+  <h2 class="mt-3 max-w-3xl" style="font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:500;letter-spacing:-0.01em">
+    La <span class="serif-it">emoción</span>
+  </h2>
+  <p class="mt-4 text-neutral-600 max-w-2xl">Los recursos que transforman información en algo que emociona y se queda.</p>
+  <div class="grid sm:grid-cols-3 gap-4 mt-10" id="tech-emocion"></div>
+</section>
+
+<!-- ============================================================
+     PODCAST "CLARA ESCUCHA"
+     ============================================================ -->
+<section class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-20 sm:pt-28 reveal">
+  <div class="bg-[#f5f2ee] rounded-3xl p-6 sm:p-10">
+    <div class="grid md:grid-cols-[.9fr_1.1fr] gap-8 items-center">
+      <div id="podcast-photo" class="aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-br from-brand2 to-brand text-white flex items-end p-6">
+        <div>
+          <div class="text-[11px] uppercase tracking-[.14em] opacity-80">Espacio para foto</div>
+          <div class="mt-1 text-[15px] opacity-90">Frame del podcast o foto en set</div>
+        </div>
+      </div>
+      <div>
+        <div class="text-[12px] uppercase tracking-[.18em] text-brand2 font-semibold">Ejemplo aplicado</div>
+        <h2 class="mt-3" style="font-size:clamp(26px,4.5vw,40px);line-height:1.1;font-weight:500;letter-spacing:-0.01em">
+          Podcast <span class="serif-it">“Clara Escucha”</span>
+        </h2>
+        <p class="mt-3 text-neutral-600">La misma estética e identidad aplicadas a una pieza concreta, con su imagen como protagonista.</p>
+        <div class="mt-6 grid gap-4" id="podcast-bullets"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALERÍA
+     ============================================================ -->
+<section class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-20 sm:pt-28 reveal">
+  <div class="text-[12px] uppercase tracking-[.18em] text-brand2 font-semibold">Galería</div>
+  <h2 class="mt-3" style="font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:500;letter-spacing:-0.01em">
+    Referencias y <span class="serif-it">estilo visual</span>
+  </h2>
+  <p class="mt-4 text-neutral-600 max-w-2xl">Fotos y frames de referencia. Sustituye cada recuadro por una imagen real.</p>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-10" id="gallery"></div>
+</section>
+
+<!-- ============================================================
+     POR QUÉ FUNCIONA (oscuro)
+     ============================================================ -->
+<section class="px-3 sm:px-4 mt-20 sm:mt-28">
+  <div class="bg-[#0b0f1a] text-white rounded-3xl px-6 sm:px-10 py-14 sm:py-20 reveal">
+    <div class="max-w-[1120px] mx-auto">
+      <div class="text-[12px] uppercase tracking-[.18em] text-white/60 font-semibold">Por qué funciona</div>
+      <h2 class="mt-3 max-w-2xl" style="font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:500;letter-spacing:-0.01em">
+        Beneficios reales <span class="serif-it">para la ciudad</span>
+      </h2>
+      <div class="grid sm:grid-cols-3 gap-4 mt-10">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6"><h4 class="text-[18px] font-medium serif-it" style="font-style:italic">Conexión emocional</h4><p class="mt-2 text-white/70 text-[14px]">La gente siente algo, no solo ve un anuncio. Eso genera cercanía y confianza.</p></div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6"><h4 class="text-[18px] font-medium serif-it" style="font-style:italic">Eficiencia</h4><p class="mt-2 text-white/70 text-[14px]">De una sola grabación salen muchos formatos para todas las redes. Más alcance, menos costo.</p></div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6"><h4 class="text-[18px] font-medium serif-it" style="font-style:italic">Modernización</h4><p class="mt-2 text-white/70 text-[14px]">Una comunicación a la altura de las redes de hoy: fresca y profesional.</p></div>
+      </div>
+      <div class="flex flex-wrap gap-2 mt-8">
+        <span class="border border-white/20 rounded-full px-4 py-1.5 text-[13px]">Mayor confianza y cercanía</span>
+        <span class="border border-white/20 rounded-full px-4 py-1.5 text-[13px]">Atención más rápida y efectiva</span>
+        <span class="border border-white/20 rounded-full px-4 py-1.5 text-[13px]">Participación activa y constante</span>
+        <span class="border border-white/20 rounded-full px-4 py-1.5 text-[13px]">Sentido de comunidad</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CALENDARIO
+     ============================================================ -->
+<section id="calendario" class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-20 sm:pt-28 reveal">
+  <div class="text-[12px] uppercase tracking-[.18em] text-brand2 font-semibold">Ritmo de publicación</div>
+  <h2 class="mt-3" style="font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:500;letter-spacing:-0.01em">
+    Frecuencia <span class="serif-it">sugerida</span>
+  </h2>
+  <p class="mt-4 text-neutral-600 max-w-2xl">Una base de partida para cada tipo de contenido. Ajustable según la agenda y prioridades.</p>
+  <div class="mt-8 overflow-x-auto bg-white rounded-2xl border border-neutral-200 no-scrollbar">
+    <table class="w-full min-w-[520px] text-[14px]">
+      <thead><tr class="bg-neutral-50 text-neutral-500">
+        <th class="text-left px-6 py-4 text-[12px] uppercase tracking-[.12em] font-semibold">Formato</th>
+        <th class="text-left px-6 py-4 text-[12px] uppercase tracking-[.12em] font-semibold">Frecuencia</th>
+        <th class="text-left px-6 py-4 text-[12px] uppercase tracking-[.12em] font-semibold">Publica en</th>
+      </tr></thead>
+      <tbody id="cal-body" class="divide-y divide-neutral-100"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRÓXIMOS PASOS
+     ============================================================ -->
+<section id="pasos" class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-20 sm:pt-28 reveal">
+  <div class="text-[12px] uppercase tracking-[.18em] text-brand2 font-semibold">Para arrancar</div>
+  <h2 class="mt-3" style="font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:500;letter-spacing:-0.01em">
+    Próximos <span class="serif-it">pasos</span>
+  </h2>
+  <div class="grid sm:grid-cols-3 gap-4 mt-10" id="steps"></div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="px-3 sm:px-4 mt-20 sm:mt-28 pb-4">
+  <div class="bg-brand text-white rounded-3xl px-6 sm:px-10 py-16 sm:py-20 text-center">
+    <p class="max-w-3xl mx-auto" style="font-size:clamp(20px,3.2vw,32px);line-height:1.3;font-weight:400">
+      <span class="serif-it">“La ciudad no es sólo de quienes gobiernan, es de todas y todos. Por eso la escuchamos.”</span>
+    </p>
+    <p class="mt-8 text-white/70 text-[12px] tracking-[.16em] uppercase font-semibold">#LaCiudadQueCuida</p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     CONFIG · EDITA AQUÍ
+     ============================================================ -->
+<script id="config">
+const FORMATOS = [
+  { tag:"Formato 1", titulo:"Micro-Cápsulas", duracion:"30 – 40 seg", ratio:"9:16", video:"", ejemplo:"Clip vertical de una obra o anuncio",
+    qa:[ ["¿Qué es?","Videos verticales muy cortos, pensados para verse en el celular."],
+         ["¿Para qué sirve?","Captar la atención en los primeros segundos y que el contenido se comparta solo."],
+         ["¿Cómo se ve?","Cortes rápidos, subtítulos grandes en pantalla y un solo mensaje claro."],
+         ["¿Dónde se publica?","TikTok, Reels de Instagram y Shorts de YouTube."] ],
+    frecuencia:"2 por semana" },
+  { tag:"Formato 2", titulo:"Docu-Minutos · Cine Minuto", duracion:"1:30 – 2:15 min", ratio:"16:9", video:"", ejemplo:"Historia de una persona o de una obra (ej. Parque Elevado)",
+    qa:[ ["¿Qué es?","Mini-documentales con estética de cine y una historia bien contada."],
+         ["¿Para qué sirve?","Conectar con emoción: mostrar cómo una obra o programa cambió la vida de alguien."],
+         ["¿Cómo se ve?","Música, narrativa con inicio y final, imágenes cuidadas y color de cine."],
+         ["¿Dónde se publica?","YouTube, Facebook e Instagram (video completo)."] ],
+    frecuencia:"1 por semana" },
+  { tag:"Formato 3", titulo:"Detrás de Cámaras", duracion:"Vlog ~60 seg", ratio:"9:16", video:"", ejemplo:"Recorrido o jornada de trabajo",
+    qa:[ ["¿Qué es?","Videos espontáneos grabados con cámara en mano o celular."],
+         ["¿Para qué sirve?","Mostrar el lado humano y cercano del trabajo diario, sin filtros."],
+         ["¿Cómo se ve?","Estilo vlog, sin guion rígido: se siente auténtico y de tú a tú."],
+         ["¿Dónde se publica?","Instagram, TikTok e historias del día a día."] ],
+    frecuencia:"Continuo" }
+];
+const FORMATOS_EXTRA = [
+  { titulo:"Cara a Cara", role:"Clara explica e invita a cámara lo que se hizo, con apoyo de dron y tomas de campo.", meta:"Cada evento · Vertical" },
+  { titulo:"Servicios",   role:"Tipo spot: toca puertas y explica una reforma o programa nuevo. Gestión que se ve.", meta:"1 por semana · Redes" },
+  { titulo:"Cobertura",   role:"Recap dinámico de cada actividad: foto de portada, corte de discurso y testimonios.", meta:"Cada evento · Vertical y horizontal" }
+];
+const TECNICAS_IMAGEN = [
+  { kicker:"Dron 4K",        titulo:"Tomas desde el aire", texto:"Mostramos el tamaño real de las obras y el contexto de la ciudad desde arriba.", img:"" },
+  { kicker:"Run and gun",    titulo:"Cámara ágil",         texto:"Equipo ligero que graba en movimiento, sin estorbar ni montar grandes sets.",   img:"" },
+  { kicker:"Color grading",  titulo:"Color de cine",       texto:"Ajustamos los colores para que cada video se vea cálido, cuidado y premium.",   img:"" }
+];
+const TECNICAS_EMOCION = [
+  { kicker:"Montaje rítmico", titulo:"Ritmo y sonido",  texto:"Editamos al ritmo de la música para que el video emocione de principio a fin.",    img:"" },
+  { kicker:"Motion graphics", titulo:"Datos en pantalla", texto:"Las cifras y mensajes aparecen con animaciones modernas, claras y fáciles de entender.", img:"" },
+  { kicker:"Lenguaje de cine",titulo:"Narrativa visual", texto:"Usamos planos, pausas y narrativa del cine para reforzar ideas y sentimientos.",  img:"" }
+];
+const PODCAST_FOTO = "";
+const PODCAST_BULLETS = [
+  ["Su imagen al centro","Una fotografía real en el set, no solo íconos, para que se reconozca de inmediato."],
+  ["Identidad “Clara Escucha”","Mismos colores, micrófono y sello “La Ciudad que Cuida” en todas las piezas."],
+  ["Un episodio, muchos formatos","Del podcast salen micro-cápsulas, Reels y clips para cada red social."],
+  ["Cercanía y confianza","“La ciudad habla, el gobierno responde”: el contenido refuerza ese mensaje."]
+];
+const GALERIA = ["","","","","","","",""];
+const CALENDARIO = [
+  ["Color (ciudad y gente)","2 por semana","TikTok · Reels · Shorts"],
+  ["Cara a Cara","Cada evento","Vertical · Redes"],
+  ["Servicios","1 por semana","Redes"],
+  ["Cine Minuto / Docu","1 por semana","YouTube · Facebook · IG"],
+  ["Podcast “Clara Escucha”","2 al mes + 8–10 clips","YouTube + cortes en redes"],
+  ["Cobertura de evento","Cada evento","Vertical y horizontal"]
+];
+const PASOS = [
+  ["Elegir un piloto","Definir el primer producto a producir (ej. el podcast “Clara Escucha” o una obra emblemática)."],
+  ["Reunir referencias","Compartir fotos, locaciones y videos de ejemplo para llenar los espacios de esta propuesta."],
+  ["Plan de producción","Acordar calendario, equipo y entregables por plataforma para el primer ciclo."]
+];
+</script>
+
+<!-- ============================================================
+     RENDER
+     ============================================================ -->
+<script>
+  const esURL = v => typeof v === "string" && /^https?:\/\//.test(v.trim());
+  const esYouTube = v => /youtu\.?be/.test(v);
+  const ytEmbed = v => { const m=v.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/); return m?`https://www.youtube.com/embed/${m[1]}`:v; };
+
+  function videoSlot(video, ratio, ejemplo){
+    const ar = ratio === "9:16" ? "aspect-[9/16]" : "aspect-video";
+    if(esURL(video)){
+      if(esYouTube(video)) return `<div class="${ar} bg-[#2b0c18] rounded-xl overflow-hidden"><iframe class="w-full h-full" src="${ytEmbed(video)}" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+      if(/vimeo/.test(video)) return `<div class="${ar} bg-[#2b0c18] rounded-xl overflow-hidden"><iframe class="w-full h-full" src="${video}" allowfullscreen></iframe></div>`;
+      return `<div class="${ar} bg-black rounded-xl overflow-hidden"><video class="w-full h-full object-cover" controls src="${video}"></video></div>`;
+    }
+    return `<div class="${ar} rounded-xl flex flex-col items-center justify-center text-center gap-3 p-6 text-white"
+      style="background:repeating-linear-gradient(45deg,#3a1020 0 12px,#330d1c 12px 24px)">
+      <div class="w-12 h-12 rounded-full border-2 border-white/70 flex items-center justify-center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="6,4 20,12 6,20"></polygon></svg>
+      </div>
+      <div class="text-[11px] uppercase tracking-[.12em] opacity-80">Formato ${ratio}</div>
+      <div class="text-[13px] opacity-90 max-w-[230px]">Espacio para video · ${ejemplo}</div>
+    </div>`;
+  }
+
+  // Formatos principales
+  document.getElementById("formatos-list").innerHTML = FORMATOS.map(f => `
+    <article class="grid md:grid-cols-[1.1fr_.9fr] bg-white border border-neutral-200 rounded-2xl overflow-hidden">
+      <div class="p-7 sm:p-8">
+        <div class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[.12em] uppercase text-brand2">${f.tag} · ${f.duracion}</div>
+        <h3 class="mt-2" style="font-size:clamp(22px,2.5vw,28px);font-weight:500;letter-spacing:-0.01em">${f.titulo}</h3>
+        <div class="mt-5 grid gap-3">
+          ${f.qa.map(([q,a])=>`<div><div class="text-[12px] font-semibold text-brand">${q}</div><div class="text-[14px] text-neutral-700">${a}</div></div>`).join("")}
+        </div>
+        <div class="inline-flex items-center gap-2 mt-5 bg-[#f5f2ee] text-brand text-[12px] font-semibold px-3 py-1.5 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand2"></span>${f.frecuencia}
+        </div>
+      </div>
+      <div class="p-4 sm:p-5 bg-neutral-50">${videoSlot(f.video, f.ratio, f.ejemplo)}</div>
+    </article>`).join("");
+
+  // Formatos extra
+  document.getElementById("formatos-extra").innerHTML = FORMATOS_EXTRA.map(x => `
+    <div class="bg-white border border-neutral-200 rounded-2xl p-6">
+      <h4 class="serif-it" style="font-size:22px">${x.titulo}</h4>
+      <p class="mt-2 text-neutral-600 text-[14px]">${x.role}</p>
+      <div class="mt-4 pt-3 border-t border-neutral-100 text-[12px] text-brand font-semibold">${x.meta}</div>
+    </div>`).join("");
+
+  // Técnicas
+  function techCards(arr){
+    return arr.map(t => `
+      <div class="bg-white border border-neutral-200 rounded-2xl overflow-hidden">
+        <div class="aspect-[16/10] bg-[#f5f2ee] flex items-center justify-center text-brand2 relative">
+          ${esURL(t.img)?`<img src="${t.img}" class="w-full h-full object-cover" alt="">`:`<span class="text-[11px] uppercase tracking-[.12em] opacity-60">Referencia / ejemplo</span>`}
+        </div>
+        <div class="p-5">
+          <div class="text-[11px] uppercase tracking-[.1em] font-semibold text-emerald-700">${t.kicker}</div>
+          <h4 class="mt-1 serif-it" style="font-size:20px">${t.titulo}</h4>
+          <p class="mt-2 text-neutral-600 text-[14px]">${t.texto}</p>
+        </div>
+      </div>`).join("");
+  }
+  document.getElementById("tech-imagen").innerHTML = techCards(TECNICAS_IMAGEN);
+  document.getElementById("tech-emocion").innerHTML = techCards(TECNICAS_EMOCION);
+
+  // Podcast
+  if(esURL(PODCAST_FOTO)){
+    document.getElementById("podcast-photo").innerHTML = `<img src="${PODCAST_FOTO}" class="w-full h-full object-cover" alt="Clara Escucha">`;
+  }
+  document.getElementById("podcast-bullets").innerHTML = PODCAST_BULLETS.map(([b,s],i)=>`
+    <div class="flex gap-4">
+      <span class="shrink-0 w-8 h-8 rounded-full bg-brand text-white flex items-center justify-center text-[14px]">${i+1}</span>
+      <div><b class="font-semibold">${b}</b><div class="text-neutral-600 text-[14px] mt-0.5">${s}</div></div>
+    </div>`).join("");
+
+  // Galería
+  document.getElementById("gallery").innerHTML = GALERIA.map(g => `
+    <div class="aspect-square rounded-xl overflow-hidden bg-[#f5f2ee] flex items-center justify-center text-brand2 text-[11px] uppercase tracking-[.08em]">
+      ${esURL(g)?`<img src="${g}" class="w-full h-full object-cover" alt="">`:`Foto`}
+    </div>`).join("");
+
+  // Calendario
+  document.getElementById("cal-body").innerHTML = CALENDARIO.map(([f,fr,d])=>`
+    <tr><td class="px-6 py-4 font-semibold">${f}</td><td class="px-6 py-4 text-brand font-medium whitespace-nowrap">${fr}</td><td class="px-6 py-4 text-neutral-600">${d}</td></tr>`).join("");
+
+  // Pasos
+  document.getElementById("steps").innerHTML = PASOS.map(([t,d],i)=>`
+    <div class="bg-white border border-neutral-200 rounded-2xl p-6">
+      <div class="w-9 h-9 rounded-full bg-brand2 text-white flex items-center justify-center serif-it" style="font-size:18px">${i+1}</div>
+      <h4 class="mt-4 serif-it" style="font-size:22px">${t}</h4>
+      <p class="mt-2 text-neutral-600 text-[14px]">${d}</p>
+    </div>`).join("");
+
+  // Gauge component (renders into [data-gauge])
+  function gauge(el){
+    const value = parseInt(el.dataset.gauge, 10);
+    const color = el.dataset.color || "#5E132C";
+    const min = el.dataset.min, max = el.dataset.max;
+    const total = 40, active = Math.round(value/100 * total);
+    const cx=100, cy=100, rOuter=80, rInner=70;
+    let ticks = "";
+    for(let i=0;i<total;i++){
+      const a = Math.PI + (Math.PI * i/(total-1)); // 180° -> 360°
+      const x1 = cx + rInner*Math.cos(a), y1 = cy + rInner*Math.sin(a);
+      const x2 = cx + rOuter*Math.cos(a), y2 = cy + rOuter*Math.sin(a);
+      const stroke = i < active ? color : "#d4d4d8";
+      ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round"/>`;
+    }
+    el.innerHTML = `
+      <svg viewBox="0 0 200 120" class="w-full max-w-[260px] mx-auto block">
+        ${ticks}
+        <text x="100" y="105" text-anchor="middle" font-size="22" font-weight="600" fill="#0b0f1a" font-family="Inter">${value}%</text>
+      </svg>
+      ${(min&&max)?`<div class="flex justify-between text-[11px] text-neutral-500 -mt-2 px-4"><span>${min}</span><span>${max}</span></div>`:``}
+    `;
+  }
+  document.querySelectorAll("[data-gauge]").forEach(gauge);
+
+  // Mobile menu
+  const mb = document.getElementById("menu-btn"); const mp = document.getElementById("menu-panel");
+  mb && mb.addEventListener("click", ()=> mp.classList.toggle("hidden"));
+
+  // Reveal
+  const io = new IntersectionObserver((es)=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
