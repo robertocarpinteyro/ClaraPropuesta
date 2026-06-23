@@ -78,7 +78,8 @@
             <a href="#" class="inline-flex items-center gap-2"><span class="inline-block w-[6px] h-[6px] rounded-full bg-black"></span>Inicio</a>
             <a href="#formatos" class="hover:text-brand">Formatos</a>
             <a href="#tecnicas" class="hover:text-brand">Cómo se ve</a>
-            <a href="#calendario" class="hover:text-brand">Calendario</a>
+            <a href="#parrilla" class="hover:text-brand">Parrilla</a>
+            <a href="#calendario" class="hover:text-brand">Matriz</a>
             <a href="#pasos" class="inline-flex items-center gap-1 text-brand2">Propuesta
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </a>
@@ -103,7 +104,8 @@
         <div id="menu-panel" class="hidden md:hidden absolute top-full left-2 right-2 mt-2 bg-white rounded-2xl shadow-lg border border-neutral-200 p-3 z-20">
           <a href="#formatos" class="block px-3 py-2 rounded-lg hover:bg-neutral-50">Formatos</a>
           <a href="#tecnicas" class="block px-3 py-2 rounded-lg hover:bg-neutral-50">Cómo se ve</a>
-          <a href="#calendario" class="block px-3 py-2 rounded-lg hover:bg-neutral-50">Calendario</a>
+          <a href="#parrilla" class="block px-3 py-2 rounded-lg hover:bg-neutral-50">Parrilla</a>
+          <a href="#calendario" class="block px-3 py-2 rounded-lg hover:bg-neutral-50">Matriz</a>
           <a href="#pasos" class="block px-3 py-2 rounded-lg hover:bg-neutral-50 text-brand2">Propuesta</a>
         </div>
       </div>
@@ -356,21 +358,43 @@
 <!-- ============================================================
      CALENDARIO
      ============================================================ -->
+<section id="parrilla" class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-20 sm:pt-28 reveal">
+  <div class="text-[12px] uppercase tracking-[.18em] text-brand2 font-semibold">Distribución estratégica</div>
+  <h2 class="mt-3 max-w-3xl" style="font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:500;letter-spacing:-0.01em">
+    Parrilla <span class="serif-it">semanal</span>
+  </h2>
+  <p class="mt-4 text-neutral-600 max-w-2xl">Una estructura diseñada para cumplir las frecuencias propuestas y optimizar los flujos de grabación en territorio. Cada día tiene un propósito claro.</p>
+  <div class="grid gap-4 mt-10 sm:grid-cols-2 lg:grid-cols-3" id="parrilla-list"></div>
+</section>
+
 <section id="calendario" class="max-w-[1120px] mx-auto px-4 sm:px-6 pt-20 sm:pt-28 reveal">
   <div class="text-[12px] uppercase tracking-[.18em] text-brand2 font-semibold">Ritmo de publicación</div>
   <h2 class="mt-3" style="font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:500;letter-spacing:-0.01em">
-    Frecuencia <span class="serif-it">sugerida</span>
+    Matriz de <span class="serif-it">formatos</span>
   </h2>
-  <p class="mt-4 text-neutral-600 max-w-2xl">Una base de partida para cada tipo de contenido. Ajustable según la agenda y prioridades.</p>
+  <p class="mt-4 text-neutral-600 max-w-2xl">Formato, frecuencia, publicación, estilo visual y objetivo estratégico. Una base de partida ajustable según la agenda y las prioridades.</p>
   <div class="mt-8 overflow-x-auto bg-white rounded-2xl border border-neutral-200 no-scrollbar">
-    <table class="w-full min-w-[520px] text-[14px]">
+    <table class="w-full min-w-[820px] text-[14px]">
       <thead><tr class="bg-neutral-50 text-neutral-500">
         <th class="text-left px-6 py-4 text-[12px] uppercase tracking-[.12em] font-semibold">Formato</th>
         <th class="text-left px-6 py-4 text-[12px] uppercase tracking-[.12em] font-semibold">Frecuencia</th>
         <th class="text-left px-6 py-4 text-[12px] uppercase tracking-[.12em] font-semibold">Publica en</th>
+        <th class="text-left px-6 py-4 text-[12px] uppercase tracking-[.12em] font-semibold">Estilo visual y audio</th>
+        <th class="text-left px-6 py-4 text-[12px] uppercase tracking-[.12em] font-semibold">Objetivo estratégico</th>
       </tr></thead>
       <tbody id="cal-body" class="divide-y divide-neutral-100"></tbody>
     </table>
+  </div>
+
+  <!-- Ventaja logística -->
+  <div class="mt-6 bg-[#f5f2ee] border border-neutral-200 rounded-2xl p-6 sm:p-7 flex gap-4">
+    <span class="shrink-0 w-9 h-9 rounded-full bg-brand text-white flex items-center justify-center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </span>
+    <div>
+      <div class="text-[12px] uppercase tracking-[.14em] font-semibold text-brand2">Ventaja logística</div>
+      <p class="mt-1 text-neutral-700 text-[15px] max-w-3xl">De un solo día de levantamiento de imagen en territorio bajo el estilo <b>Run and Gun</b>, el equipo creativo genera el material base (B-roll) suficiente para editar el Cineminuto, las piezas de Color y el video de Servicios de la semana. Producción altamente eficiente.</p>
+    </div>
   </div>
 </section>
 
@@ -444,13 +468,27 @@ const PODCAST_BULLETS = [
   ["Cercanía y confianza","“La ciudad habla, el gobierno responde”: el contenido refuerza ese mensaje."]
 ];
 const GALERIA = ["","","","","","","",""];
+// Parrilla semanal · distribución estratégica (Propuesta Parrilla de Contenido)
+const PARRILLA = [
+  { dia:"Lunes", titulo:"Lanzamiento de Servicios", formato:"Video dinámico e hipermoderno · 1 por semana", plataforma:"Facebook · Instagram · TikTok",
+    enfoque:"En lugar de datos duros tradicionales, aplicamos Gráficos Integrados (VFX/Motion Graphics) con tipografías modernas que flotan en un entorno 3D para explicar un servicio o programa de forma visual y atractiva." },
+  { dia:"Martes", titulo:"Primer Contenido Color", formato:"Micro-cápsula nativa vertical · 9:16", plataforma:"TikTok · Reels · YouTube Shorts",
+    enfoque:"Edición rítmica basada en el ASMR Urbano: el sonido de la ciudad dicta los cortes. Texturas, espacios públicos recuperados y rostros de la comunidad con color grading cinematográfico." },
+  { dia:"Miércoles", titulo:"El Cineminuto · Hero Video", formato:"Spot principal cinematográfico · 1 por semana", plataforma:"YouTube · Facebook · Instagram",
+    enfoque:"El corazón narrativo de la semana con la regla “Muestra, no cuentes”. Arranca directo con el Gancho de los 3 Segundos: Dron 4K, ópticas fijas con desenfoque de fondo y música in crescendo para una conexión emocional profunda." },
+  { dia:"Jueves", titulo:"Podcast “Clara Escucha”", formato:"Video-podcast completo (2 al mes) + 8–10 clips", plataforma:"YouTube · Cortes verticales en redes",
+    enfoque:"Clara en una conversación humana, cercana y sin filtros con invitados especiales. Los días sin episodio completo, se lanzan clips de alto impacto con subtítulos dinámicos que enfatizan palabras clave." },
+  { dia:"Viernes", titulo:"Segundo Contenido Color", formato:"Micro-cápsula nativa vertical · 9:16", plataforma:"TikTok · Reels · YouTube Shorts",
+    enfoque:"Conexión y viralidad instantánea hacia públicos clave (jóvenes, mujeres, adultos mayores). Tomas fluidas con estabilizador (Gimbals) y técnicas de pantalla dividida (split-screen) optimizadas desde el rodaje." },
+  { dia:"Variable", titulo:"Face to Face · Cobertura", formato:"Vertical nativo de cobertura ágil · Cada evento", plataforma:"Redes · Historias y contenido al momento",
+    enfoque:"Estilo Run and Gun o Vlog: cámara en mano o celular de alta gama para capturar autenticidad absoluta. Clara resolviendo problemas en territorio, hablando de tú a tú, con audio ambiental real." }
+];
 const CALENDARIO = [
-  ["Color (ciudad y gente)","2 por semana","TikTok · Reels · Shorts"],
-  ["Cara a Cara","Cada evento","Vertical · Redes"],
-  ["Servicios","1 por semana","Redes"],
-  ["Cine Minuto / Docu","1 por semana","YouTube · Facebook · IG"],
-  ["Podcast “Clara Escucha”","2 al mes + 8–10 clips","YouTube + cortes en redes"],
-  ["Cobertura de evento","Cada evento","Vertical y horizontal"]
+  ["Cineminuto","1 por semana","YouTube · Facebook · IG","Formato 16:9, estética cinematográfica de pantalla grande, ópticas fijas y música in crescendo.","Conexión emocional profunda; explicar propuestas a través de micro-historias humanas."],
+  ["Color","2 por semana","TikTok · Reels · Shorts","Vertical 9:16, cortes rápidos (1.5s), paleta de color viva, subtítulos dinámicos y ASMR urbano.","Retención masiva, viralidad instantánea y modernización de la imagen ante nuevas generaciones."],
+  ["Face to Face","Cada evento","Vertical · Redes","Estilo Vlog, cámara en mano, color natural sin excesiva postproducción y audio ambiental premium.","Transmitir autenticidad, cercanía y escucha activa directamente desde el territorio."],
+  ["Podcast “Clara Escucha”","2 al mes + 8–10 clips","YouTube + cortes en redes","Set con look premium y texturas ricas. Clips verticales 9:16 con tipografía dinámica integrada.","Diálogo extendido, instalación de discurso y optimización de assets reciclables."],
+  ["Servicios","1 por semana","Redes","Formato mixto, uso avanzado de gráficos integrados (VFX) y textos flotantes hipermodernos en escena.","Comunicar datos duros, programas y beneficios institucionales sin perder el dinamismo visual."]
 ];
 const PASOS = [
   ["Elegir un piloto","Definir el primer producto a producir (ej. el podcast “Clara Escucha” o una obra emblemática)."],
@@ -541,9 +579,27 @@ const PASOS = [
       ${esURL(g)?`<img src="${g}" class="w-full h-full object-cover" alt="">`:`Foto`}
     </div>`).join("");
 
-  // Calendario
-  document.getElementById("cal-body").innerHTML = CALENDARIO.map(([f,fr,d])=>`
-    <tr><td class="px-6 py-4 font-semibold">${f}</td><td class="px-6 py-4 text-brand font-medium whitespace-nowrap">${fr}</td><td class="px-6 py-4 text-neutral-600">${d}</td></tr>`).join("");
+  // Parrilla semanal
+  document.getElementById("parrilla-list").innerHTML = PARRILLA.map(p=>`
+    <article class="bg-white border border-neutral-200 rounded-2xl p-6 flex flex-col">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center bg-brand text-white rounded-full px-3 py-1 text-[12px] font-semibold tracking-[.06em] uppercase">${p.dia}</span>
+      </div>
+      <h3 class="mt-4 serif-it" style="font-size:22px">${p.titulo}</h3>
+      <div class="mt-3 text-[12px] font-semibold text-brand2">${p.formato}</div>
+      <div class="text-[12px] text-neutral-500 mt-0.5">${p.plataforma}</div>
+      <p class="mt-3 text-neutral-600 text-[14px]">${p.enfoque}</p>
+    </article>`).join("");
+
+  // Calendario / Matriz
+  document.getElementById("cal-body").innerHTML = CALENDARIO.map(([f,fr,d,estilo,obj])=>`
+    <tr class="align-top">
+      <td class="px-6 py-4 font-semibold whitespace-nowrap">${f}</td>
+      <td class="px-6 py-4 text-brand font-medium whitespace-nowrap">${fr}</td>
+      <td class="px-6 py-4 text-neutral-600 whitespace-nowrap">${d}</td>
+      <td class="px-6 py-4 text-neutral-600 min-w-[240px]">${estilo}</td>
+      <td class="px-6 py-4 text-neutral-600 min-w-[240px]">${obj}</td>
+    </tr>`).join("");
 
   // Pasos
   document.getElementById("steps").innerHTML = PASOS.map(([t,d],i)=>`
